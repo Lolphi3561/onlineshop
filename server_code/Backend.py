@@ -45,7 +45,7 @@ def umsatz_pro_monat():
 # Querry für Bestellung pro Kunde
 @anvil.server.callable
 def bestellung_pro_kunde():
-  conn = sqlite3.connect("onlineshop.db")
+  conn = sqlite3.connect(data_files["onlineshop.db"])
   cursor = conn.cursor()
 
   cursor.execute("""
@@ -68,7 +68,7 @@ def bestellung_pro_kunde():
 # Querry für Top Produkte
 @anvil.server.callable
 def top_produkte():
-  conn = sqlite3.connect("onlineshop.db")
+  conn = sqlite3.connect(data_files["onlineshop.db"])
   cursor = conn.cursor()
 
   cursor.execute("""

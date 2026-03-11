@@ -18,31 +18,35 @@ class Startseite(StartseiteTemplate):
     
   
   def change_werte_graf(self, **event_args):
+  
+    rows = []
+  
     for radio in self.column_panel_radio_buttons.get_components():
       if radio.selected:
-        if radio.text == "Umsatz pro Monat":
+  
+        titel = radio.text
+  
+        if titel == "Umsatz pro Monat":
           rows = anvil.server.call("umsatz_pro_monat")
-          
-        if radio.text == "Bestellung pro Kunde":
+  
+        elif titel == "Bestellung pro Kunde":
           rows = anvil.server.call("bestellung_pro_kunde")
-          
-        if radio.text == "Top Produkte":
+  
+        elif titel == "Top Produkte":
           rows = anvil.server.call("top_produkte")
-
+  
     x_werte = [row[0] for row in rows]
     y_werte = [row[1] for row in rows]
-      
+  
     self.werte_graf.data = [
       go.Bar(
         x=x_werte,
         y=y_werte
       )
     ]
-
+  
     self.werte_graf.layout = go.Layout(
-      title="Umsatz pro Monat",
-      xaxis=dict(title="Monat"),
-      yaxis=dict(title="Umsatz (€)"),
+      title=titel,
       template="plotly_white"
     )
     
@@ -50,3 +54,18 @@ class Startseite(StartseiteTemplate):
   def details_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     open_form('Startseite.Detailsseite')
+
+  @handle("radio_button_ums_pro_monat", "change")
+  def radio_button_ums_pro_monat_change(self, **event_args):
+    """This method is called when this radio button is selected (but not deselected)"""
+    self.change_werte_graf()
+
+  @handle("radio_button_bestellung_pro_kunde", "change")
+  def radio_button_bestellung_pro_kunde_change(self, **event_args):
+    """This method is called when this radio button is selected (but not deselected)"""
+    self.change_werte_graf()
+
+  @handle("radio_button_top_produkte", "change")
+  def radio_button_top_produkte_change(self, **event_args):
+    """This method is called when this radio button is selected (but not deselected)"""
+    self.change_werte_graf()

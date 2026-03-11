@@ -6,11 +6,13 @@ components:
       name: radio_button_ums_pro_monat
       properties: {text: Umsatz pro Monat}
       type: RadioButton
-    - layout_properties: {grid_position: 'NFZKZA,XQKNQO'}
+    - event_bindings: {}
+      layout_properties: {grid_position: 'NFZKZA,XQKNQO'}
       name: radio_button_bestellung_pro_kunde
       properties: {text: Bestellung pro Kunde}
       type: RadioButton
-    - layout_properties: {grid_position: 'KVFKLN,CBSLXR'}
+    - event_bindings: {}
+      layout_properties: {grid_position: 'KVFKLN,CBSLXR'}
       name: radio_button_top_produkte
       properties: {text: Top Produkte}
       type: RadioButton
