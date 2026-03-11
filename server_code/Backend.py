@@ -23,7 +23,7 @@ import sqlite3
 # Querry für Umsatz pro Monat
 @anvil.server.callable
 def umsatz_pro_monat():
-  conn = sqlite3.connect("onlineshop.db")
+  conn = sqlite3.connect(data_files["onlineshop.db"])
   cursor = conn.cursor()
 
   cursor.execute("""

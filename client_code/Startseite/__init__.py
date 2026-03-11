@@ -34,11 +34,17 @@ class Startseite(StartseiteTemplate):
       
     self.werte_graf.data = [
       go.Bar(
-        x = x_werte,
-        y = y_werte,
-        name = 'Umsatz pro Monat'
+        x=x_werte,
+        y=y_werte
       )
     ]
+
+    self.werte_graf.layout = go.Layout(
+      title="Umsatz pro Monat",
+      xaxis=dict(title="Monat"),
+      yaxis=dict(title="Umsatz (€)"),
+      template="plotly_white"
+    )
     
   @handle("details_button", "click")
   def details_button_click(self, **event_args):
