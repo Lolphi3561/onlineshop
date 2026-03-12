@@ -1,0 +1,23 @@
+components:
+- layout_properties: {grid_position: 'JDDHFG,AFLWXW'}
+  name: label_1
+  properties: {bold: true, text: Hallo Admin03}
+  type: Label
+- layout_properties: {grid_position: 'COGUSR,TUOPWB'}
+  name: label_2
+  properties: {text: 'Password:'}
+  type: Label
+- event_bindings: {}
+  layout_properties: {grid_position: 'HUIPFZ,KNAOLW'}
+  name: text_box_password
+  properties: {}
+  type: TextBox
+- event_bindings: {}
+  layout_properties: {grid_position: 'HUIPFZ,VRSULI'}
+  name: button_1
+  properties: {text: Anmelden}
+  type: Button
+container:
+  properties: {col_widths: '{"KNAOLW":40,"VRSULI":20}'}
+  type: ColumnPanel
+is_package: true

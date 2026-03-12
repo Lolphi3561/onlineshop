@@ -1,0 +1,48 @@
+components:
+- components:
+  - components:
+    - event_bindings: {}
+      layout_properties: {grid_position: 'NEZWCK,WBSLCX'}
+      name: radio_button_ums_pro_monat
+      properties: {text: Umsatz pro Monat}
+      type: RadioButton
+    - event_bindings: {}
+      layout_properties: {grid_position: 'NFZKZA,XQKNQO'}
+      name: radio_button_bestellung_pro_kunde
+      properties: {text: Bestellung pro Kunde}
+      type: RadioButton
+    - event_bindings: {}
+      layout_properties: {grid_position: 'KVFKLN,CBSLXR'}
+      name: radio_button_top_produkte
+      properties: {text: Top Produkte}
+      type: RadioButton
+    layout_properties: {grid_position: 'EDKOEB,WSCTFA'}
+    name: column_panel_radio_buttons
+    properties: {}
+    type: ColumnPanel
+  - event_bindings: {}
+    layout_properties: {grid_position: 'QVJOCN,ZVEKKC'}
+    name: werte_graf
+    properties: {}
+    type: Plot
+  - event_bindings: {}
+    layout_properties: {grid_position: 'BUBLBJ,SLSFOS'}
+    name: details_button
+    properties: {text: Details}
+    type: Button
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
+- layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- layout_properties: {slot: title}
+  name: label_1
+  properties: {text: Onlineshop}
+  type: Label
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true
