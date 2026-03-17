@@ -25,8 +25,8 @@ class DatenSeite(DatenSeiteTemplate):
     rows = []
 
     farben = [
-      "#FF97FF", "#FECB52", "#636EFA", "#EF553B", "#00CC96", 
-      "#AB63FA", "#FFA15A", "#19D3F3", "#FF6692", "#B6E880"
+      "#B6E880", "#FECB52", "#636EFA", "#EF553B", 
+      "#00CC96", "#AB63FA", "#FFA15A", "#19D3F3"
     ]
   
     for radio in self.column_panel_radio_buttons.get_components():

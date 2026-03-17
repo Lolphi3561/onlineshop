@@ -17,6 +17,31 @@ components:
       margin: [null, 0, null, 0]
       padding: [null, 0, null, 0]
   type: Label
+- components:
+  - name: repeating_panel_bestellungen
+    properties: {item_template: Startseite.Anmeldeseite.DatenSeite.Detailsseite.RowTemplate3}
+    type: RepeatingPanel
+  layout_properties: {grid_position: 'SDBWHL,NLQBVK'}
+  name: data_grid_bestellungen
+  properties:
+    columns:
+    - {data_key: column_kundenname, id: JKSDUP, title: Kundenname}
+    - {data_key: column_produktname, id: VJQQOR, title: Produktname}
+    - {data_key: column_menge, id: OJLQEN, title: Menge}
+    - {data_key: column_einzelpreis, id: HLGBPO, title: €/Stk}
+  type: DataGrid
+- components:
+  - name: repeating_panel_kunde
+    properties: {item_template: Startseite.Anmeldeseite.DatenSeite.Detailsseite.RowTemplate4}
+    type: RepeatingPanel
+  layout_properties: {grid_position: 'UIXAAE,EKXRKG'}
+  name: data_grid_kunde
+  properties:
+    columns:
+    - {data_key: column_1, id: JKSDUP, title: Column 1}
+    - {data_key: column_2, id: VJQQOR, title: Column 2}
+    - {data_key: column_3, id: OJLQEN, title: Column 3}
+  type: DataGrid
 - layout_properties: {grid_position: 'RHOGFX,FKEROB'}
   name: lager_graf
   properties: {}

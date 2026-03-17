@@ -15,7 +15,26 @@ class Detailsseite(DetailsseiteTemplate):
     self.label_titel.text = titel
 
     if(titel == "Lagerbestand"):
+      self.data_grid_bestellungen.visible = False
+      self.data_grid_kunde.visible = False
       self.plot_befuellen(titel)
+
+    # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    #if(titel == "Bestellungen"):
+      # self.data_grid_kunde.visible = False
+      # self.lager_graf.visible = False
+      # TODO: Bestellposition in Datagrid -> Kundenname | Produktname | Menge | Einzelpreis
+      # GPT: Kannst du mir eine quarry mit bestellposition erstellen die mir kundenname, produktname, menge, einzelpreis gibt
+      # werte = anvil.server.call("TODO!!!!!")
+      # self.repeating_panel_bestellungen.items = werte
+    #if(titel == "Kunden"):
+      # self.data_grid_bestellungen.visible = False
+      # self.lager_graf.visible = False
+      # TODO: 
+      # GPT:
+      # werte = anvil.server.call("TODO!!!!!")
+      # self.repeating_panel_infos.items = werte
+    # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     # Any code you write here will run before the form opens.
 
   @handle("button_zurueck", "click")
@@ -28,8 +47,8 @@ class Detailsseite(DetailsseiteTemplate):
     rows = anvil.server.call("lagerbestand_produkte")
 
     farben = [
-      "#FF97FF", "#FECB52", "#636EFA", "#EF553B", "#00CC96", 
-      "#AB63FA", "#FFA15A", "#19D3F3", "#FF6692", "#B6E880"
+      "#FECB52", "#636EFA", "#EF553B", "#00CC96", 
+      "#AB63FA", "#FFA15A", "#19D3F3", "#B6E880"
     ]
     
     x_werte = [row[0] for row in rows]
