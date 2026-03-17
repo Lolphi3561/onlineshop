@@ -11,6 +11,7 @@ class Anmeldeseite(AnmeldeseiteTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
+    self.text_box_password.hide_text = True
     # Any code you write here will run before the form opens.
 
   @handle("text_box_password", "pressed_enter")

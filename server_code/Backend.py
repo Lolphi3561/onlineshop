@@ -89,3 +89,21 @@ def top_produkte():
   conn.close()
 
   return rows
+
+@anvil.server.callable
+def lagerbestand_produkte():
+  conn = sqlite3.connect(data_files["onlineshop.db"])
+  cursor = conn.cursor()
+
+  cursor.execute("""
+    SELECT 
+        name,
+        lagerbestand
+    FROM Produkt
+    ORDER BY lagerbestand ASC;
+  """)
+
+  rows = cursor.fetchall()
+  conn.close()
+
+  return rows

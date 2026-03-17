@@ -1,19 +1,25 @@
 components:
-- layout_properties: {grid_position: 'SQYOXH,QGISFO'}
-  name: label_name
-  properties: {}
-  type: Label
-- components:
-  - name: repeating_panel_1
-    properties: {item_template: Startseite.Anmeldeseite.DatenSeite.Detailsseite.RowTemplate1}
-    type: RepeatingPanel
-  layout_properties: {grid_position: 'MNKBDO,KJZDIH'}
-  name: data_grid_1
+- event_bindings: {}
+  layout_properties: {grid_position: 'SMTEGA,PZMLWS'}
+  name: button_zurueck
   properties:
-    columns:
-    - {data_key: column_1, id: JKSDUP, title: Column 1}
-    - {data_key: column_2, id: VJQQOR, title: Column 2}
-    - {data_key: column_3, id: OJLQEN, title: Column 3}
-  type: DataGrid
+    align: left
+    role: outlined-button
+    spacing:
+      margin: [null, '0', null, '0']
+      padding: [null, '24', null, null]
+    text: Zurück
+  type: Button
+- layout_properties: {grid_position: 'DRTPIH,ZJMAUF'}
+  name: label_titel
+  properties:
+    spacing:
+      margin: [null, 0, null, 0]
+      padding: [null, 0, null, 0]
+  type: Label
+- layout_properties: {grid_position: 'RHOGFX,FKEROB'}
+  name: lager_graf
+  properties: {}
+  type: Plot
 container: {type: ColumnPanel}
 is_package: true

@@ -1,4 +1,13 @@
 components:
+- layout_properties: {grid_position: 'CLLWTW,SUJXUW'}
+  name: outlined_button_1
+  properties:
+    role: outlined-button
+    spacing:
+      margin: [null, null, null, 0]
+      padding: [null, 846, null, 20]
+    text: onlineshop.com
+  type: Button
 - layout_properties: {grid_position: 'SZENQH,EDYTPC'}
   name: label_1
   properties: {font_size: 37, text: Onlineshop}
