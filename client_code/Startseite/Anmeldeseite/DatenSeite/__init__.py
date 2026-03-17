@@ -6,7 +6,7 @@ import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
 
-title = ""
+ubergebener_wert = ""
 
 class DatenSeite(DatenSeiteTemplate):
   
@@ -32,9 +32,11 @@ class DatenSeite(DatenSeiteTemplate):
   
         if titel == "Umsatz pro Monat":
           rows = anvil.server.call("umsatz_pro_monat")
+          ubergebener_wert = "Bestellungen"
   
         elif titel == "Bestellung pro Kunde":
           rows = anvil.server.call("bestellung_pro_kunde")
+          ubergebener_wert = "Bestellungen"
   
         elif titel == "Top Produkte":
           rows = anvil.server.call("top_produkte")
@@ -57,12 +59,8 @@ class DatenSeite(DatenSeiteTemplate):
   @handle("details_button", "click")
   def details_button_click(self, **event_args):
     """This method is called when the button is clicked"""
-    ubergebener_wert = ""
-    if(title == "Umsatz pro Monat"):
-      ubergebener_wert = "Bestellungen"
     
-    
-    open_form('Startseite.Anmeldeseite.DatenSeite.Detailsseite', )
+    open_form('Startseite.Anmeldeseite.DatenSeite.Detailsseite', uebergebener_wert)
 
   @handle("radio_button_ums_pro_monat", "change")
   def radio_button_ums_pro_monat_change(self, **event_args):
