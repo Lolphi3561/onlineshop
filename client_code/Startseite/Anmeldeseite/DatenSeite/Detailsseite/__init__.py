@@ -19,14 +19,13 @@ class Detailsseite(DetailsseiteTemplate):
       self.data_grid_kunde.visible = False
       self.plot_befuellen(titel)
 
-    # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    #if(titel == "Bestellungen"):
-      # self.data_grid_kunde.visible = False
-      # self.lager_graf.visible = False
+
+    if(titel == "Bestellungen"):
+      self.data_grid_kunde.visible = False
+      self.lager_graf.visible = False
       # TODO: Bestellposition in Datagrid -> Kundenname | Produktname | Menge | Einzelpreis
-      # GPT: Kannst du mir eine quarry mit bestellposition erstellen die mir kundenname, produktname, menge, einzelpreis gibt
-      # werte = anvil.server.call("TODO!!!!!")
-      # self.repeating_panel_bestellungen.items = werte
+      werte = anvil.server.call("bestellposition_details")
+      self.repeating_panel_bestellungen.items = werte
     #if(titel == "Kunden"):
       # self.data_grid_bestellungen.visible = False
       # self.lager_graf.visible = False

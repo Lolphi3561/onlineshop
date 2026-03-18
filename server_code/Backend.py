@@ -19,8 +19,6 @@ import sqlite3
 #   return 42
 #
 
-
-# Querry für Umsatz pro Monat
 @anvil.server.callable
 def umsatz_pro_monat():
   conn = sqlite3.connect(data_files["onlineshop.db"])
@@ -41,8 +39,6 @@ def umsatz_pro_monat():
 
   return rows
 
-
-# Querry für Bestellung pro Kunde
 @anvil.server.callable
 def bestellung_pro_kunde():
   conn = sqlite3.connect(data_files["onlineshop.db"])
@@ -64,8 +60,6 @@ def bestellung_pro_kunde():
 
   return rows
 
-
-# Querry für Top Produkte
 @anvil.server.callable
 def top_produkte():
   conn = sqlite3.connect(data_files["onlineshop.db"])
@@ -107,3 +101,30 @@ def lagerbestand_produkte():
   conn.close()
 
   return rows
+
+@anvil.server.callable
+def bestellposition_details():
+  with sqlite3.connect(data_files["onlineshop.db"]) as conn:
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
+
+    cursor.execute("""
+      SELECT 
+          k.name,
+          p.name,
+          bp.menge,
+          bp.einzelpreis
+      FROM Bestellposition bp
+      JOIN Bestellung b 
+          ON bp.bestellung_id = b.bestellung_id
+      JOIN Kunde k 
+          ON b.kunden_id = k.kunden_id
+      JOIN Produkt p 
+          ON bp.produkt_id = p.produkt_id
+      ORDER BY k.name;
+    """)
+
+    rows = cursor.fetchall()
+
+  return [dict(row) for row in rows]
+  
