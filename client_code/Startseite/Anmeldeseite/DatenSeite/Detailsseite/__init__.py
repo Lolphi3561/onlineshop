@@ -12,20 +12,19 @@ class Detailsseite(DetailsseiteTemplate):
     # Set Form properties and Data Bindings.
     self.init_components(**properties)
 
-    self.label_titel.text = titel
+    self.label_titel.text = f"{titel}:"
 
     if(titel == "Lagerbestand"):
       self.data_grid_bestellungen.visible = False
       self.data_grid_kunde.visible = False
       self.plot_befuellen(titel)
 
-
     if(titel == "Bestellungen"):
       self.data_grid_kunde.visible = False
       self.lager_graf.visible = False
-      # TODO: Bestellposition in Datagrid -> Kundenname | Produktname | Menge | Einzelpreis
       werte = anvil.server.call("bestellposition_details")
       self.repeating_panel_bestellungen.items = werte
+      
     #if(titel == "Kunden"):
       # self.data_grid_bestellungen.visible = False
       # self.lager_graf.visible = False

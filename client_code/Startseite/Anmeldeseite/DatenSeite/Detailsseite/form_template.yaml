@@ -21,6 +21,7 @@ components:
   - name: repeating_panel_bestellungen
     properties: {item_template: Startseite.Anmeldeseite.DatenSeite.Detailsseite.RowTemplate3}
     type: RepeatingPanel
+  event_bindings: {}
   layout_properties: {grid_position: 'SDBWHL,NLQBVK'}
   name: data_grid_bestellungen
   properties:
@@ -29,6 +30,7 @@ components:
     - {data_key: column_produktname, id: VJQQOR, title: Produktname}
     - {data_key: column_menge, id: OJLQEN, title: Menge}
     - {data_key: column_einzelpreis, id: HLGBPO, title: €/Stk}
+    - {data_key: column_datum, id: ACYIZA, title: Datum}
   type: DataGrid
 - components:
   - name: repeating_panel_kunde
