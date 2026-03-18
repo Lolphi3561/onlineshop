@@ -16,23 +16,19 @@ class Detailsseite(DetailsseiteTemplate):
 
     if(titel == "Lagerbestand"):
       self.data_grid_bestellungen.visible = False
-      self.data_grid_kunde.visible = False
-      self.plot_befuellen(titel)
+      self.zahlungs_graf.visible = False
+      self.lager_graf_befuellen(titel)
 
     if(titel == "Bestellungen"):
-      self.data_grid_kunde.visible = False
+      self.zahlungs_graf.visible = False
       self.lager_graf.visible = False
       werte = anvil.server.call("bestellposition_details")
       self.repeating_panel_bestellungen.items = werte
       
-    #if(titel == "Kunden"):
-      # self.data_grid_bestellungen.visible = False
-      # self.lager_graf.visible = False
-      # TODO: 
-      # GPT:
-      # werte = anvil.server.call("TODO!!!!!")
-      # self.repeating_panel_infos.items = werte
-    # !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    if(titel == "Zahlungsarten"):
+      self.data_grid_bestellungen.visible = False
+      self.lager_graf.visible = False
+      self.zahlungs_graf_befuellen()
     # Any code you write here will run before the form opens.
 
   @handle("button_zurueck", "click")
@@ -40,7 +36,26 @@ class Detailsseite(DetailsseiteTemplate):
     """This method is called when the button is clicked"""
     open_form('Startseite.Anmeldeseite.DatenSeite')
 
-  def plot_befuellen(self, titel, **event_args):
+  def zahlungs_graf_befuellen(self):
+    rows = anvil.server.call("zahlungsarten_details")
+
+    zahlungsart = [row[0] for row in rows]
+    prozent = [row[1] for row in rows]
+
+    self.zahlungs_graf.data = [
+      go.Pie(
+        labels=zahlungsart,
+        values=prozent,
+        hole= .5
+      )
+    ]
+
+    self.lager_graf.layout = go.Layout(
+      title="Lagerbestand Verteilung",
+      template="plotly_white"
+    )
+  
+  def lager_graf_befuellen(self, titel, **event_args):
     rows = []
     rows = anvil.server.call("lagerbestand_produkte")
 

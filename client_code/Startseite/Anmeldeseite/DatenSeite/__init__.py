@@ -21,7 +21,8 @@ class DatenSeite(DatenSeiteTemplate):
     
   
   def change_werte_graf(self, **event_args):
-  
+
+    titel = ""
     rows = []
 
     farben = [
@@ -40,7 +41,7 @@ class DatenSeite(DatenSeiteTemplate):
   
         elif titel == "Bestellung pro Kunde":
           rows = anvil.server.call("bestellung_pro_kunde")
-          self.uebergebener_wert = "Kunden"
+          self.uebergebener_wert = "Zahlungsarten"
   
         elif titel == "Top Produkte":
           rows = anvil.server.call("top_produkte")
@@ -56,11 +57,9 @@ class DatenSeite(DatenSeiteTemplate):
         marker=dict(color=farben)
       )
     ]
-  
-    self.werte_graf.layout = go.Layout(
-      title=titel,
-      template="plotly_white"
-    )
+      
+    self.werte_graf.layout = {"title": {"text": titel}}
+    Plot.templates.default = "material_light" 
     
   @handle("details_button", "click")
   def details_button_click(self, **event_args):

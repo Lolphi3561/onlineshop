@@ -85,24 +85,6 @@ def top_produkte():
   return rows
 
 @anvil.server.callable
-def lagerbestand_produkte():
-  conn = sqlite3.connect(data_files["onlineshop.db"])
-  cursor = conn.cursor()
-
-  cursor.execute("""
-    SELECT 
-        name,
-        lagerbestand
-    FROM Produkt
-    ORDER BY lagerbestand ASC;
-  """)
-
-  rows = cursor.fetchall()
-  conn.close()
-
-  return rows
-
-@anvil.server.callable
 def bestellposition_details():
   with sqlite3.connect(data_files["onlineshop.db"]) as conn:
     conn.row_factory = sqlite3.Row
@@ -127,3 +109,39 @@ def bestellposition_details():
 
   return [dict(row) for row in rows]
   
+@anvil.server.callable
+def zahlungsarten_details():
+  conn = sqlite3.connect(data_files["onlineshop.db"])
+  cursor = conn.cursor()
+
+  cursor.execute("""
+    SELECT 
+        zahlungsart,
+        ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM Zahlung), 2) AS prozent
+    FROM Zahlung
+    GROUP BY zahlungsart
+    ORDER BY prozent DESC;
+  """)
+
+  rows = cursor.fetchall()
+  conn.close()
+
+  return rows
+
+@anvil.server.callable
+def lagerbestand_produkte():
+  conn = sqlite3.connect(data_files["onlineshop.db"])
+  cursor = conn.cursor()
+
+  cursor.execute("""
+    SELECT 
+        name,
+        lagerbestand
+    FROM Produkt
+    ORDER BY lagerbestand ASC;
+  """)
+
+  rows = cursor.fetchall()
+  conn.close()
+
+  return rows
